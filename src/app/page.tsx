@@ -5,6 +5,7 @@ import ServicesGrid from "@/components/modules/home/ServicesGrid";
 import RepairJourney from "@/components/modules/home/RepairJourney";
 import DellPromo from "@/components/modules/home/DellPromo";
 import BranchSelector from "@/components/modules/home/BranchSelector";
+import TeamSection from "@/components/modules/home/TeamSection";
 import ScrollReveal from "@/components/common/ScrollReveal";
 
 export default function HomePage() {
@@ -29,8 +30,11 @@ export default function HomePage() {
         {/* Dell Exclusive Showcase & One-by-One Interior Gallery */}
         <DellPromo />
 
-        {/* Store 01 (Main Store — Full Dell-Style Showcase + 15-Photo Gallery) & Store 03 (VRC Centre) */}
+        {/* Store 01 (Main Store) & Store 03 (VRC Centre) */}
         <BranchSelector />
+
+        {/* Founder Bio, Total Team Strength & Workers Directory (Right Above Footer) */}
+        <TeamSection />
       </div>
     </main>
   );
