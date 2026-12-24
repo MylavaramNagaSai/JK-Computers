@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
   {
@@ -68,61 +72,195 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar() {
-  return (
-    <nav className="sticky top-0 z-50 w-full border-b border-gray-200/50 bg-white/70 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60 transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          
-          {/* Temporary Typography Logo */}
-          <Link href="/" className="flex flex-col justify-center group shrink-0">
-            <span className="font-black text-2xl tracking-tighter text-blue-900 group-hover:text-blue-700 transition-colors duration-300">
-              JK COMPUTERS
-            </span>
-            <span className="text-[10px] font-bold text-blue-500 tracking-widest uppercase mt-0.5 opacity-80">
-              Nellore • Estd. 2012
-            </span>
-          </Link>
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
-          {/* Center Navigation - Apple Style Physics Dropdowns */}
-          <div className="hidden lg:flex items-center space-x-6 xl:space-x-10">
-            {NAV_ITEMS.map((item) => (
-              <div key={item.title} className="relative group py-6">
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > window.innerHeight - 100);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const isDarkGlass = isHome && !isScrolled;
+
+  const glassPillSurface = isDarkGlass
+    ? "bg-slate-950/72 border-white/25 text-white backdrop-blur-3xl backdrop-saturate-150 backdrop-brightness-75 shadow-[0_16px_44px_-8px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]"
+    : "bg-white/88 border-slate-900/12 text-slate-900 backdrop-blur-3xl backdrop-saturate-150 shadow-[0_16px_44px_-10px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,0.95)]";
+
+  const dropdownGlassSurface = isDarkGlass
+    ? "bg-slate-950/88 border-white/25 backdrop-blur-3xl backdrop-saturate-150 backdrop-brightness-75 shadow-[0_28px_64px_-12px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.24)]"
+    : "bg-white/95 border-slate-900/12 backdrop-blur-3xl backdrop-saturate-150 shadow-[0_28px_64px_-12px_rgba(15,23,42,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]";
+
+  return (
+    <header className="fixed top-4 sm:top-6 inset-x-0 z-50 px-4 sm:px-6 lg:px-8 pointer-events-none">
+      <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+        {/* Left Floating Brand Pill */}
+        <Link
+          href="/"
+          className={`pointer-events-auto group flex flex-col justify-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border transition-all duration-500 hover:scale-[1.02] shrink-0 ${glassPillSurface}`}
+        >
+          <span
+            className={`font-black text-xl sm:text-2xl tracking-tight leading-none transition-colors duration-300 ${
+              isDarkGlass
+                ? "text-white group-hover:text-sky-300"
+                : "text-blue-950 group-hover:text-blue-600"
+            }`}
+          >
+            JK COMPUTERS
+          </span>
+          <span
+            className={`text-[10.5px] sm:text-[11px] font-extrabold tracking-[0.2em] uppercase mt-1.5 leading-none transition-colors duration-300 ${
+              isDarkGlass ? "text-sky-300" : "text-blue-600"
+            }`}
+          >
+            Nellore • Estd. 2001
+          </span>
+        </Link>
+
+        {/* Right Floating Navigation Pill (Desktop) */}
+        <nav
+          aria-label="Primary Navigation"
+          className={`pointer-events-auto hidden lg:flex items-center gap-1 xl:gap-1.5 p-2 rounded-full border transition-all duration-500 ${glassPillSurface}`}
+        >
+          {NAV_ITEMS.map((item, idx) => {
+            const alignRight = idx >= NAV_ITEMS.length - 2;
+            return (
+              <div key={item.title} className="relative group">
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1.5 text-[14px] font-semibold text-gray-700 hover:text-blue-700 transition-colors duration-200"
+                  className={`flex items-center gap-1.5 whitespace-nowrap px-3.5 xl:px-5 py-2.5 xl:py-3 rounded-full text-[14.5px] xl:text-[15.5px] font-bold tracking-tight transition-all duration-300 ${
+                    isDarkGlass
+                      ? "text-white hover:bg-white/18"
+                      : "text-slate-800 hover:text-blue-700 hover:bg-slate-900/[0.07]"
+                  }`}
                 >
-                  {item.title}
-                  <ChevronDown 
-                    size={14} 
-                    strokeWidth={2.5} 
-                    className="opacity-50 group-hover:rotate-180 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]" 
+                  <span>{item.title}</span>
+                  <ChevronDown
+                    size={16}
+                    strokeWidth={2.5}
+                    className="opacity-75 group-hover:opacity-100 group-hover:rotate-180 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
                   />
                 </Link>
 
-                {/* Solid Background Dropdown Panel */}
-                <div className="absolute left-1/2 -translate-x-1/2 top-full mt-[-4px] w-64 rounded-2xl bg-white border border-gray-200 shadow-xl 
-                  opacity-0 invisible translate-y-6 scale-95 
-                  group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:scale-100 
-                  transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] p-2.5 origin-top"
+                {/* Invisible Hover Bridge + Heavy-Blur Pill Dropdown */}
+                <div
+                  className={`absolute top-full pt-4 w-72 ${
+                    alignRight
+                      ? "right-0 origin-top-right"
+                      : "left-1/2 -translate-x-1/2 origin-top"
+                  } opacity-0 invisible translate-y-3 scale-95 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:scale-100 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]`}
                 >
-                  <div className="flex flex-col space-y-1">
-                    {item.dropdown.map((sub) => (
-                      <Link
-                        key={sub.name}
-                        href={sub.href}
-                        className="block px-4 py-2.5 text-sm font-semibold text-gray-600 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-all duration-200"
-                      >
-                        {sub.name}
-                      </Link>
-                    ))}
+                  <div
+                    className={`rounded-[30px] border p-2.5 ${dropdownGlassSurface}`}
+                  >
+                    <div className="flex flex-col gap-1">
+                      {item.dropdown.map((sub) => (
+                        <Link
+                          key={sub.name}
+                          href={sub.href}
+                          className={`group/item flex items-center justify-between px-4 py-3 rounded-full text-[15px] font-semibold transition-all duration-200 ${
+                            isDarkGlass
+                              ? "text-slate-100 hover:text-white hover:bg-white/18"
+                              : "text-slate-800 hover:text-blue-700 hover:bg-blue-600/10"
+                          }`}
+                        >
+                          <span>{sub.name}</span>
+                          <ArrowUpRight
+                            size={16}
+                            className="opacity-0 -translate-x-1 group-hover/item:opacity-90 group-hover/item:translate-x-0 transition-all duration-200"
+                          />
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
+        </nav>
 
+        {/* Mobile Floating Menu Button Pill */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          className={`pointer-events-auto lg:hidden flex items-center gap-2 px-5 py-3.5 rounded-full border text-sm font-bold tracking-wide transition-all duration-300 cursor-pointer ${glassPillSurface}`}
+        >
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          <span>{mobileOpen ? "Close" : "Menu"}</span>
+        </button>
+      </div>
+
+      {/* Mobile Floating Heavy-Blur Glass Drawer */}
+      <div
+        className={`lg:hidden max-w-[1440px] mx-auto mt-3 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] origin-top ${
+          mobileOpen
+            ? "pointer-events-auto opacity-100 translate-y-0 scale-100"
+            : "pointer-events-none opacity-0 -translate-y-4 scale-95 h-0 overflow-hidden"
+        }`}
+      >
+        <div
+          className={`rounded-[32px] border p-3.5 max-h-[75vh] overflow-y-auto ${dropdownGlassSurface}`}
+        >
+          <div className="flex flex-col gap-1.5">
+            {NAV_ITEMS.map((item) => {
+              const isOpen = openMobileSection === item.title;
+              return (
+                <div key={item.title} className="rounded-3xl overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenMobileSection(isOpen ? null : item.title)
+                    }
+                    className={`w-full flex items-center justify-between px-5 py-3.5 rounded-full text-base font-bold transition-colors cursor-pointer ${
+                      isDarkGlass
+                        ? "text-white hover:bg-white/12"
+                        : "text-slate-900 hover:bg-slate-900/6"
+                    }`}
+                  >
+                    <span>{item.title}</span>
+                    <ChevronDown
+                      size={18}
+                      className={`transition-transform duration-300 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-2 pb-2 pt-1 flex flex-col gap-1.5">
+                      {item.dropdown.map((sub) => (
+                        <Link
+                          key={sub.name}
+                          href={sub.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex items-center justify-between px-5 py-3 rounded-full text-sm font-semibold transition-colors ${
+                            isDarkGlass
+                              ? "text-slate-100 bg-white/[0.08] hover:bg-white/18 hover:text-white"
+                              : "text-slate-800 bg-slate-900/[0.05] hover:bg-blue-600/10 hover:text-blue-700"
+                          }`}
+                        >
+                          <span>{sub.name}</span>
+                          <ArrowUpRight size={15} className="opacity-70" />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
-    </nav>
+    </header>
   );
 }

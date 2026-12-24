@@ -1,30 +1,37 @@
 import HeroSection from "@/components/modules/home/HeroSection";
 import TrustBanner from "@/components/modules/home/TrustBanner";
+import BrandMarquee from "@/components/modules/home/BrandMarquee";
 import ServicesGrid from "@/components/modules/home/ServicesGrid";
+import RepairJourney from "@/components/modules/home/RepairJourney";
 import DellPromo from "@/components/modules/home/DellPromo";
-import CustomPcCTA from "@/components/modules/home/CustomPcCTA";
 import BranchSelector from "@/components/modules/home/BranchSelector";
+import ScrollReveal from "@/components/common/ScrollReveal";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      {/* 1. First Impression */}
+    <main className="relative bg-slate-950">
+      {/* Pinned Full-Screen Video Hero */}
       <HeroSection />
-      
-      {/* 2. Trust Metrics */}
-      <TrustBanner />
-      
-      {/* 3. General Services Overview */}
-      <ServicesGrid />
-      
-      {/* 4. Interactive PC Builder Lead Gen */}
-      <CustomPcCTA />
-      
-      {/* 5. Dell Franchise Showcase */}
-      <DellPromo />
-      
-      {/* 6. Physical Store Locations */}
-      <BranchSelector />
-    </div>
+
+      {/* Rising Light Curtain Sheet */}
+      <div className="relative z-10 bg-[#f8fafc] rounded-t-[36px] sm:rounded-t-[48px] shadow-[0_-28px_80px_-12px_rgba(2,6,23,0.55)]">
+        <TrustBanner />
+        <ScrollReveal>
+          <BrandMarquee />
+        </ScrollReveal>
+
+        {/* Sticky 7-Slide PowerPoint Deck */}
+        <ServicesGrid />
+
+        {/* Multi-Directional Stacked Repair Journey */}
+        <RepairJourney />
+
+        {/* Dell Exclusive Showcase & One-by-One Interior Gallery */}
+        <DellPromo />
+
+        {/* Store 01 (Main Store — Full Dell-Style Showcase + 15-Photo Gallery) & Store 03 (VRC Centre) */}
+        <BranchSelector />
+      </div>
+    </main>
   );
 }
